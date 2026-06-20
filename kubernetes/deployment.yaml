@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clinic-cms-backend
+  labels:
+    app: clinic-cms
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: clinic-cms
+  template:
+    metadata:
+      labels:
+        app: clinic-cms
+    spec:
+      containers:
+      - name: backend
+        image: your-dockerhub-username/clinic-cms-backend:latest
+        ports:
+        - containerPort: 8080
